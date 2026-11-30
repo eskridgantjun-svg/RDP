@@ -1,4 +1,5 @@
 name: RDP Setup
+
 on:
   workflow_dispatch:
 
@@ -19,7 +20,7 @@ jobs:
           Start-Process msiexec.exe -ArgumentList "/i `"$env:TEMP\tailscale.msi`"", "/quiet", "/norestart" -Wait
           Remove-Item "$env:TEMP\tailscale.msi" -Force
 
-      - name: Tailscale Connect
+      - name: Tailscale Connection
         shell: pwsh
         run: |
           $ts = Join-Path $env:ProgramFiles "Tailscale\Tailscale.exe"
